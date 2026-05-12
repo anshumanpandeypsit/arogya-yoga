@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Register | Arogya Yoga</title>
+<meta name="description" content="Create your Arogya Yoga account to save favorite poses, track BMI history, and monitor your daily yoga progress.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/auth.css">
+<style>
+body { padding-top: 0; background: var(--bg); }
+</style>
+</head>
+<body>
+
+<div class="auth-page">
+  <!-- Visual Panel -->
+  <div class="auth-visual">
+    <div class="auth-visual-emoji">🧘</div>
+    <h2>Your Wellness Journey Starts Here</h2>
+    <p>Join Arogya Yoga and unlock personalized yoga routines, health tracking, and AI-powered wellness guidance.</p>
+    <ul class="auth-perks">
+      <li class="auth-perk"><i class="fas fa-check-circle"></i> Save favorite yoga poses</li>
+      <li class="auth-perk"><i class="fas fa-check-circle"></i> Track BMI history over time</li>
+      <li class="auth-perk"><i class="fas fa-check-circle"></i> Monitor daily yoga streaks</li>
+      <li class="auth-perk"><i class="fas fa-check-circle"></i> Get AI-powered health suggestions</li>
+      <li class="auth-perk"><i class="fas fa-check-circle"></i> Access your personal dashboard</li>
+    </ul>
+    <div style="margin-top:32px;">
+      <a href="index.html" style="color:rgba(255,255,255,0.7);font-size:0.875rem;display:flex;align-items:center;gap:8px;">
+        <i class="fas fa-arrow-left"></i> Back to Arogya Yoga
+      </a>
+    </div>
+  </div>
+
+  <!-- Form Panel -->
+  <div class="auth-form-side">
+    <div class="auth-form-box">
+      <a href="index.html" class="auth-logo">
+        <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+        <div class="logo-text"><span class="logo-main">Arogya Yoga</span></div>
+      </a>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-target="loginForm">Login</button>
+        <button class="auth-tab" data-target="registerForm">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <div class="auth-form active" id="loginForm">
+        <h2>Welcome Back!</h2>
+        <p class="auth-sub">Sign in to continue your wellness journey.</p>
+        <form id="loginFormEl" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" class="form-input" id="loginEmail" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" required>
+              <i class="fas fa-eye password-toggle"></i>
+            </div>
+          </div>
+          <div class="form-options">
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="rememberMe">
+              <div class="custom-checkbox"></div>
+              <span class="checkbox-label">Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="loginBtn" style="width:100%;justify-content:center;">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </button>
+        </form>
+        <div class="social-login">
+          <div class="social-divider">or continue with</div>
+          <div class="social-btns">
+            <button class="social-login-btn" onclick="demoLogin()"><i class="fas fa-user"></i> Demo Login</button>
+            <button class="social-login-btn" onclick="document.querySelector('[data-target=registerForm]').click()"><i class="fas fa-user-plus"></i> Register Free</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Register Form -->
+      <div class="auth-form" id="registerForm">
+        <h2>Create Account</h2>
+        <p class="auth-sub">Start your free wellness journey today.</p>
+        <form id="registerFormEl" onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <div class="input-icon-wrap">
+                <i class="fas fa-user"></i>
+                <input type="text" class="form-input" id="regFirstName" placeholder="Arjun" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" id="regLastName" placeholder="Sharma" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" class="form-input" id="regEmail" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" class="form-input" id="regPassword" placeholder="Create a strong password" required>
+              <i class="fas fa-eye password-toggle"></i>
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar"><div class="strength-fill" id="strengthFill" style="width:0%;background:#ef4444;"></div></div>
+              <span class="strength-text" id="strengthText">Enter a password</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" class="form-input" id="regConfirm" placeholder="Repeat your password" required>
+              <i class="fas fa-eye password-toggle"></i>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="regTerms" required>
+              <div class="custom-checkbox"></div>
+              <span class="checkbox-label">I agree to the <a href="#" style="color:var(--primary);">Terms & Conditions</a></span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="registerBtn" style="width:100%;justify-content:center;">
+            <i class="fas fa-user-plus"></i> Create Free Account
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbot-bubble" id="chatbotBubble"><i class="fas fa-robot"></i></div>
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-head"><div class="chatbot-avatar"><i class="fas fa-robot"></i></div><div class="chatbot-head-info"><h4>Arogya AI</h4><span>🟢 Health Assistant</span></div></div>
+  <div class="chatbot-messages" id="chatbotMessages"></div>
+  <div class="chatbot-input-area"><input class="chatbot-input" id="chatbotInput" placeholder="Ask health questions..."/><button class="chatbot-send" id="chatbotSend"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+
+<script src="js/global.js"></script>
+<script>
+// Fix register form to combine first+last name
+document.getElementById('registerFormEl').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const first = document.getElementById('regFirstName').value.trim();
+  const last = document.getElementById('regLastName').value.trim();
+  const name = `${first} ${last}`.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const confirm = document.getElementById('regConfirm').value;
+  const agreed = document.getElementById('regTerms').checked;
+  if (!agreed) { showToast('Please accept Terms & Conditions.', 'warning'); return; }
+  if (password !== confirm) { showToast('Passwords do not match.', 'error'); return; }
+  if (password.length < 6) { showToast('Password must be at least 6 characters.', 'warning'); return; }
+  const users = JSON.parse(localStorage.getItem('arogya-users') || '[]');
+  if (users.find(u => u.email === email)) { showToast('Email already registered. Please login.', 'warning'); return; }
+  users.push({ name, email, password: btoa(password) });
+  localStorage.setItem('arogya-users', JSON.stringify(users));
+  localStorage.setItem('arogya-user', JSON.stringify({ name, email }));
+  showToast(`Welcome to Arogya Yoga, ${first}! 🌿`, 'success');
+  setTimeout(() => window.location.href = 'dashboard.html', 1000);
+});
+
+document.getElementById('loginFormEl').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const users = JSON.parse(localStorage.getItem('arogya-users') || '[]');
+  const user = users.find(u => u.email === email && u.password === btoa(password));
+  if (user) {
+    localStorage.setItem('arogya-user', JSON.stringify({ name: user.name, email: user.email }));
+    showToast(`Welcome back, ${user.name.split(' ')[0]}! 🙏`, 'success');
+    setTimeout(() => window.location.href = 'dashboard.html', 1000);
+  } else {
+    showToast('Invalid email or password.', 'error');
+  }
+});
+
+function demoLogin() {
+  const demoUser = { name: 'Demo User', email: 'demo@arogya.com' };
+  localStorage.setItem('arogya-user', JSON.stringify(demoUser));
+  showToast('Demo login successful! Explore the dashboard 🧘', 'success');
+  setTimeout(() => window.location.href = 'dashboard.html', 1000);
+}
+
+// Password strength
+document.getElementById('regPassword')?.addEventListener('input', () => {
+  const val = document.getElementById('regPassword').value;
+  let s = 0;
+  if (val.length >= 8) s++; if (/[A-Z]/.test(val)) s++; if (/[0-9]/.test(val)) s++; if (/[^A-Za-z0-9]/.test(val)) s++;
+  const lvls = [{ w: '25%', c: '#ef4444', l: 'Weak' }, { w: '50%', c: '#f59e0b', l: 'Fair' }, { w: '75%', c: '#3b82f6', l: 'Good' }, { w: '100%', c: '#22c55e', l: 'Strong' }];
+  const lv = lvls[Math.max(0, s - 1)];
+  const fill = document.getElementById('strengthFill');
+  const txt = document.getElementById('strengthText');
+  if (fill) { fill.style.width = lv.w; fill.style.background = lv.c; }
+  if (txt) { txt.textContent = `Strength: ${lv.l}`; txt.style.color = lv.c; }
+});
+
+// Password toggles
+document.querySelectorAll('.password-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = btn.previousElementSibling;
+    if (input && input.type) {
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      btn.className = `fas ${isPass ? 'fa-eye-slash' : 'fa-eye'} password-toggle`;
+    }
+  });
+});
+
+// Tab switching
+document.querySelectorAll('.auth-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    tab.classList.add('active');
+    const target = document.getElementById(tab.dataset.target);
+    if (target) target.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

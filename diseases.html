@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disease-Based Yoga | Arogya Yoga</title>
+<meta name="description" content="Find targeted yoga routines for 14 health conditions including stress, diabetes, back pain, PCOS, thyroid, and more. Evidence-based yoga therapy.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/diseases.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+      <div class="logo-text"><span class="logo-main">Arogya Yoga</span><span class="logo-sub">Health & Wellness</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="diseases.html" class="nav-link active">Diseases</a>
+      <a href="poses.html" class="nav-link">Poses</a>
+      <a href="bmi.html" class="nav-link">BMI</a>
+      <a href="meditation.html" class="nav-link">Meditate</a>
+      <a href="tips.html" class="nav-link">Tips</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+      <button class="voice-btn" id="voiceBtn"><i class="fas fa-microphone"></i></button>
+      <a href="login.html" class="nav-btn-login">Login</a>
+    </div>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="index.html" class="mobile-nav-link"><i class="fas fa-home"></i> Home</a>
+  <a href="diseases.html" class="mobile-nav-link"><i class="fas fa-heartbeat"></i> Diseases</a>
+  <a href="poses.html" class="mobile-nav-link"><i class="fas fa-person-praying"></i> Yoga Poses</a>
+  <a href="bmi.html" class="mobile-nav-link"><i class="fas fa-weight-scale"></i> BMI</a>
+  <a href="meditation.html" class="mobile-nav-link"><i class="fas fa-brain"></i> Meditation</a>
+  <a href="tips.html" class="mobile-nav-link"><i class="fas fa-lightbulb"></i> Tips</a>
+  <a href="contact.html" class="mobile-nav-link"><i class="fas fa-envelope"></i> Contact</a>
+  <div class="mobile-divider"></div>
+  <a href="login.html" class="mobile-nav-link"><i class="fas fa-user"></i> Login</a>
+  <div style="padding:12px 16px;"><button class="theme-toggle" id="mobileThemeToggle" style="width:100%;border-radius:8px;height:40px;"><i class="fas fa-moon"></i> Theme</button></div>
+</div>
+
+<!-- HERO -->
+<section class="diseases-hero">
+  <div class="container">
+    <span class="section-tag" style="background:rgba(255,255,255,0.15);color:var(--accent-light)">14 Conditions</span>
+    <h1>Disease-Based Yoga Therapy</h1>
+    <p>Discover evidence-based yoga routines tailored for your specific health condition. Natural healing through ancient wisdom.</p>
+    <div class="disease-search-bar">
+      <input type="text" id="diseaseSearch" placeholder="Search conditions (e.g. stress, diabetes, back pain)..." />
+      <i class="fas fa-search search-icon"></i>
+    </div>
+  </div>
+</section>
+
+<!-- DISEASES GRID -->
+<section class="section">
+  <div class="container">
+    <div class="diseases-grid" id="diseasesGrid">
+      <!-- JS rendered -->
+    </div>
+  </div>
+</section>
+
+<!-- DISEASE MODAL -->
+<div class="modal-overlay" id="diseaseModal">
+  <div class="modal" style="max-width:750px;">
+    <div class="disease-modal-header-bg">
+      <span class="disease-modal-emoji" style="font-size:5rem;"></span>
+    </div>
+    <div class="modal-header">
+      <div>
+        <h3 class="disease-modal-name" style="font-size:1.4rem;"></h3>
+        <span class="badge badge-green disease-modal-level"></span>
+      </div>
+      <button class="modal-close" onclick="closeModal('diseaseModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p class="section-subheader"><i class="fas fa-person-praying"></i> Recommended Poses</p>
+      <div class="pose-recommendations pose-recs"></div>
+      <p class="section-subheader"><i class="fas fa-list-ol"></i> How to Practice</p>
+      <ol class="instruction-steps steps-list"></ol>
+      <p class="section-subheader"><i class="fas fa-star"></i> Benefits</p>
+      <ul class="benefits-list"></ul>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="poses.html" class="btn btn-primary"><i class="fas fa-play"></i> Start Practicing</a>
+        <button class="btn btn-outline" onclick="closeModal('diseaseModal')">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INFO SECTION -->
+<section class="section" style="background:var(--surface);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">How It Works</span>
+      <h2 class="section-title">Your Healing Journey</h2>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card reveal" style="text-align:center;">
+        <div class="feature-icon" style="margin:0 auto 20px;"><i class="fas fa-search"></i></div>
+        <h3>Find Your Condition</h3>
+        <p>Search or browse 14 health conditions with targeted yoga therapy programs.</p>
+      </div>
+      <div class="feature-card reveal" style="text-align:center;">
+        <div class="feature-icon" style="margin:0 auto 20px;"><i class="fas fa-person-praying"></i></div>
+        <h3>Follow the Routine</h3>
+        <p>Step-by-step instructions with difficulty levels and recommended durations.</p>
+      </div>
+      <div class="feature-card reveal" style="text-align:center;">
+        <div class="feature-icon" style="margin:0 auto 20px;"><i class="fas fa-chart-line"></i></div>
+        <h3>Track Progress</h3>
+        <p>Log your sessions in the dashboard and see improvements over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><i class="fas fa-leaf"></i> Arogya Yoga</div>
+        <p>Your AI-powered health and wellness companion. Discover the healing power of yoga.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Wellness</h4><ul><li><a href="diseases.html">Disease Yoga</a></li><li><a href="poses.html">Yoga Poses</a></li><li><a href="bmi.html">BMI Calculator</a></li><li><a href="meditation.html">Meditation</a></li><li><a href="tips.html">Health Tips</a></li></ul></div>
+      <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="login.html">Register</a></li><li><a href="dashboard.html">Dashboard</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>© 2025 Arogya Yoga. Made with ❤️ for better health.</p></div></div>
+</footer>
+
+<!-- CHATBOT -->
+<div class="chatbot-bubble" id="chatbotBubble"><i class="fas fa-robot"></i></div>
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-head"><div class="chatbot-avatar"><i class="fas fa-robot"></i></div><div class="chatbot-head-info"><h4>Arogya AI</h4><span>🟢 Health Assistant</span></div></div>
+  <div class="chatbot-messages" id="chatbotMessages"></div>
+  <div class="chatbot-input-area"><input class="chatbot-input" id="chatbotInput" placeholder="Ask about any condition..."/><button class="chatbot-send" id="chatbotSend"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+
+<script src="js/global.js"></script>
+<script src="js/diseases.js"></script>
+</body>
+</html>

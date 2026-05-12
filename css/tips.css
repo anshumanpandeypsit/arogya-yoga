@@ -1,0 +1,289 @@
+/* ===== TIPS PAGE ===== */
+
+.tips-hero {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+  padding: 140px 0 80px;
+  text-align: center;
+  color: white;
+}
+
+.tips-hero h1 { color: white; margin-bottom: 16px; }
+.tips-hero p { color: rgba(255,255,255,0.8); font-size: 1.1rem; }
+
+/* Tip of the Day */
+.tip-of-day {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.tip-of-day::before {
+  content: '💡';
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  font-size: 6rem;
+  opacity: 0.2;
+}
+
+.tip-of-day-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 10px;
+}
+
+.tip-of-day h3 { font-size: 1.3rem; color: white; margin-bottom: 10px; }
+.tip-of-day p { color: rgba(255,255,255,0.85); font-size: 0.95rem; line-height: 1.7; margin: 0; }
+
+/* Tips Grid */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tip-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.tip-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+
+.tip-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--primary), var(--accent));
+  border-radius: 0 2px 2px 0;
+}
+
+.tip-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--accent-xlight);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 14px;
+}
+
+.tip-card h4 {
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.tip-card p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Shuffle Button */
+.shuffle-btn-wrap {
+  text-align: center;
+  margin-top: 32px;
+}
+
+/* Water Tracker */
+.water-tracker {
+  background: linear-gradient(135deg, #0277bd, #0288d1, #039be5);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.water-tracker::before {
+  content: '';
+  position: absolute;
+  bottom: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+
+.water-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.water-header h2 { color: white; font-size: 1.5rem; }
+.water-goal-text { color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+
+.water-glasses {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.water-glass {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.water-glass.filled {
+  background: rgba(255,255,255,0.25);
+  border-color: white;
+}
+
+.water-glass:hover { transform: scale(1.08); }
+
+.water-progress-bar {
+  height: 10px;
+  background: rgba(255,255,255,0.2);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.water-progress-fill {
+  height: 100%;
+  background: white;
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+.water-progress-text {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Step Counter */
+.step-counter {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.step-circle {
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: conic-gradient(var(--primary) 0deg, var(--bg-alt) 0deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 28px auto;
+  position: relative;
+  transition: background 0.5s ease;
+}
+
+.step-circle::before {
+  content: '';
+  position: absolute;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.step-count-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.step-count-inner strong {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.step-count-inner span { font-size: 0.8rem; color: var(--text-muted); }
+
+.step-goal-text { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; }
+
+/* Food Suggestions */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.food-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 20px 16px;
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.food-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+
+.food-emoji { font-size: 2.5rem; margin-bottom: 10px; }
+.food-card h4 { font-size: 0.9rem; color: var(--text-primary); margin-bottom: 4px; }
+.food-card p { font-size: 0.75rem; color: var(--text-muted); margin: 0; }
+
+/* Exercise Reminder */
+.reminder-card {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.reminder-icon { font-size: 5rem; }
+.reminder-content h3 { color: white; font-size: 1.3rem; margin-bottom: 8px; }
+.reminder-content p { color: rgba(255,255,255,0.8); margin-bottom: 20px; }
+
+@media (max-width: 1024px) {
+  .tips-grid { grid-template-columns: repeat(2, 1fr); }
+  .food-grid { grid-template-columns: repeat(2, 1fr); }
+  .water-glasses { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .tips-grid { grid-template-columns: 1fr; }
+  .food-grid { grid-template-columns: repeat(2, 1fr); }
+  .reminder-card { flex-direction: column; text-align: center; }
+}

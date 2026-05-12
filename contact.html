@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Arogya Yoga</title>
+<meta name="description" content="Get in touch with Arogya Yoga. Contact us for yoga guidance, wellness questions, or partnership inquiries.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon"><i class="fas fa-leaf"></i></div><div class="logo-text"><span class="logo-main">Arogya Yoga</span><span class="logo-sub">Health & Wellness</span></div></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a><a href="diseases.html" class="nav-link">Diseases</a><a href="poses.html" class="nav-link">Poses</a><a href="bmi.html" class="nav-link">BMI</a><a href="meditation.html" class="nav-link">Meditate</a><a href="tips.html" class="nav-link">Tips</a><a href="contact.html" class="nav-link active">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+      <button class="voice-btn" id="voiceBtn"><i class="fas fa-microphone"></i></button>
+      <a href="login.html" class="nav-btn-login">Login</a>
+    </div>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="index.html" class="mobile-nav-link"><i class="fas fa-home"></i> Home</a>
+  <a href="diseases.html" class="mobile-nav-link"><i class="fas fa-heartbeat"></i> Diseases</a>
+  <a href="poses.html" class="mobile-nav-link"><i class="fas fa-person-praying"></i> Yoga Poses</a>
+  <a href="bmi.html" class="mobile-nav-link"><i class="fas fa-weight-scale"></i> BMI</a>
+  <a href="meditation.html" class="mobile-nav-link"><i class="fas fa-brain"></i> Meditation</a>
+  <a href="tips.html" class="mobile-nav-link"><i class="fas fa-lightbulb"></i> Tips</a>
+  <a href="contact.html" class="mobile-nav-link"><i class="fas fa-envelope"></i> Contact</a>
+  <div class="mobile-divider"></div>
+  <a href="login.html" class="mobile-nav-link"><i class="fas fa-user"></i> Login</a>
+  <div style="padding:12px 16px;"><button class="theme-toggle" id="mobileThemeToggle" style="width:100%;border-radius:8px;height:40px;"><i class="fas fa-moon"></i> Theme</button></div>
+</div>
+
+<section class="contact-hero">
+  <div class="container">
+    <span class="section-tag" style="background:rgba(255,255,255,0.15);color:var(--accent-light)">Get in Touch</span>
+    <h1>Contact Arogya Yoga</h1>
+    <p>Have a question about yoga, health, or our platform? We'd love to hear from you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+      <!-- Info -->
+      <div class="contact-info">
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Our Studio</h4>
+            <p>12, Wellness Avenue, Green Park<br>New Delhi – 110016, India</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:+911800123456">+91 1800-123-456</a><br>
+            <a href="tel:+919876543210" style="font-size:0.85rem;color:var(--text-muted);">+91 98765 43210</a>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:namaste@arogyayoga.in">namaste@arogyayoga.in</a><br>
+            <a href="mailto:support@arogyayoga.in" style="font-size:0.85rem;color:var(--text-muted);">support@arogyayoga.in</a>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Hours</h4>
+            <p>Monday – Saturday: 6 AM – 8 PM<br>Sunday: 7 AM – 6 PM</p>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="contact-social-row">
+          <h4>Follow Us</h4>
+          <div class="contact-socials">
+            <a href="#" class="contact-social-btn social-instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="contact-social-btn social-youtube" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="contact-social-btn social-twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="contact-social-btn social-facebook" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="contact-social-btn social-whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-card">
+        <h2>Send us a Message</h2>
+        <p>Fill in the form and we'll get back to you within 24 hours. Namaste! 🙏</p>
+
+        <form id="contactForm">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-input" placeholder="Arjun" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" placeholder="Sharma" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone (optional)</label>
+            <input type="tel" class="form-input" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <div class="subject-options">
+              <button type="button" class="subject-chip active">General Query</button>
+              <button type="button" class="subject-chip">Yoga Guidance</button>
+              <button type="button" class="subject-chip">Health Advice</button>
+              <button type="button" class="subject-chip">Partnership</button>
+              <button type="button" class="subject-chip">Feedback</button>
+              <button type="button" class="subject-chip">Technical Issue</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Tell us how we can help you on your wellness journey..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✅</div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. We'll respond within 24 hours. Namaste! 🙏</p>
+          <button class="btn btn-primary" onclick="location.reload()" style="margin-top:16px;">Send Another</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="map-section reveal">
+      <h2 class="section-title" style="margin-bottom:24px;">Find Our Studio</h2>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.5!2d77.2090!3d28.5355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDMyJzA2LjkiTiA3N8KwMTInMzIuNCJF!5e0!3m2!1sen!2sin!4v1234567890"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Arogya Yoga Studio Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section" style="background:var(--surface);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">FAQs</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="grid-2" style="gap:20px;">
+      <div class="card" style="padding:24px;">
+        <h4 style="margin-bottom:8px;color:var(--primary);">Is Arogya Yoga completely free?</h4>
+        <p style="font-size:0.875rem;margin:0;">Yes! All yoga poses, disease-based routines, BMI calculator, and health tips are completely free. Create an account to unlock personalized tracking.</p>
+      </div>
+      <div class="card" style="padding:24px;">
+        <h4 style="margin-bottom:8px;color:var(--primary);">Can I use this if I'm a complete beginner?</h4>
+        <p style="font-size:0.875rem;margin:0;">Absolutely! We have beginner-friendly poses like Tadasana, Balasana, and Shavasana with step-by-step instructions and difficulty ratings.</p>
+      </div>
+      <div class="card" style="padding:24px;">
+        <h4 style="margin-bottom:8px;color:var(--primary);">Is yoga safe for my medical condition?</h4>
+        <p style="font-size:0.875rem;margin:0;">Always consult your doctor before starting a new exercise regimen. Our disease-specific routines are guides, not medical advice.</p>
+      </div>
+      <div class="card" style="padding:24px;">
+        <h4 style="margin-bottom:8px;color:var(--primary);">How often should I practice yoga?</h4>
+        <p style="font-size:0.875rem;margin:0;">For best results, practice 20-30 minutes daily. Even 5 minutes of breathing exercises can make a significant difference in your wellbeing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo"><i class="fas fa-leaf"></i> Arogya Yoga</div><p>Your AI-powered health and wellness companion.</p><div class="footer-social"><a href="#" class="social-icon"><i class="fab fa-instagram"></i></a><a href="#" class="social-icon"><i class="fab fa-youtube"></i></a><a href="#" class="social-icon"><i class="fab fa-twitter"></i></a><a href="#" class="social-icon"><i class="fab fa-facebook"></i></a></div></div>
+      <div class="footer-col"><h4>Wellness</h4><ul><li><a href="diseases.html">Disease Yoga</a></li><li><a href="poses.html">Yoga Poses</a></li><li><a href="bmi.html">BMI Calculator</a></li><li><a href="meditation.html">Meditation</a></li><li><a href="tips.html">Health Tips</a></li></ul></div>
+      <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="login.html">Register</a></li><li><a href="dashboard.html">Dashboard</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>© 2025 Arogya Yoga. Made with ❤️ for better health. | <i class="fas fa-leaf"></i> Yoga changes lives.</p></div></div>
+</footer>
+
+<div class="chatbot-bubble" id="chatbotBubble"><i class="fas fa-robot"></i></div>
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-head"><div class="chatbot-avatar"><i class="fas fa-robot"></i></div><div class="chatbot-head-info"><h4>Arogya AI</h4><span>🟢 Health Assistant</span></div></div>
+  <div class="chatbot-messages" id="chatbotMessages"></div>
+  <div class="chatbot-input-area"><input class="chatbot-input" id="chatbotInput" placeholder="Ask health questions..."/><button class="chatbot-send" id="chatbotSend"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+
+<script src="js/global.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

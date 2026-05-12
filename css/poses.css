@@ -1,0 +1,211 @@
+/* ===== POSES PAGE ===== */
+
+.poses-hero {
+  background: linear-gradient(160deg, var(--primary-dark) 0%, #1a5c38 50%, var(--primary-light) 100%);
+  padding: 140px 0 80px;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.poses-hero h1 { color: white; margin-bottom: 16px; }
+.poses-hero p { color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto 32px; font-size: 1.1rem; }
+
+/* Filters */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn.active, .filter-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+
+/* Poses Grid */
+.poses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.pose-card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+}
+
+.pose-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--accent);
+}
+
+.pose-card-img {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent-xlight), var(--bg-alt));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pose-emoji-large {
+  font-size: 6rem;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.1));
+  transition: var(--transition-slow);
+}
+
+.pose-card:hover .pose-emoji-large {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.pose-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--primary-dark) 0%, transparent 50%);
+  opacity: 0;
+  transition: var(--transition);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.pose-card:hover .pose-card-overlay { opacity: 1; }
+
+.pose-card-overlay .btn {
+  font-size: 0.8rem;
+  padding: 10px 20px;
+  width: 100%;
+  justify-content: center;
+}
+
+.pose-card-body {
+  padding: 24px;
+}
+
+.pose-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.pose-card-top h3 {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.pose-sanskrit {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.pose-card-body p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pose-diseases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.pose-disease-tag {
+  font-size: 0.7rem;
+  background: var(--accent-xlight);
+  color: var(--primary-dark);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+.pose-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.pose-duration {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.pose-duration i { color: var(--primary); }
+
+/* Pose Modal */
+.pose-modal-hero {
+  height: 200px;
+  background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7rem;
+  position: relative;
+}
+
+.pose-timer {
+  background: var(--bg-alt);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+}
+
+.timer-display {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 16px;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.timer-controls .btn { min-width: 100px; }
+
+@media (max-width: 1024px) { .poses-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .poses-grid { grid-template-columns: 1fr; } }

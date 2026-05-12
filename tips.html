@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Health Tips | Arogya Yoga</title>
+<meta name="description" content="Daily health tips, water intake tracker, step counter, food suggestions, and exercise reminders for a healthier lifestyle.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/tips.css">
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon"><i class="fas fa-leaf"></i></div><div class="logo-text"><span class="logo-main">Arogya Yoga</span><span class="logo-sub">Health & Wellness</span></div></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a><a href="diseases.html" class="nav-link">Diseases</a><a href="poses.html" class="nav-link">Poses</a><a href="bmi.html" class="nav-link">BMI</a><a href="meditation.html" class="nav-link">Meditate</a><a href="tips.html" class="nav-link active">Tips</a><a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+      <button class="voice-btn" id="voiceBtn"><i class="fas fa-microphone"></i></button>
+      <a href="login.html" class="nav-btn-login">Login</a>
+    </div>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="index.html" class="mobile-nav-link"><i class="fas fa-home"></i> Home</a>
+  <a href="diseases.html" class="mobile-nav-link"><i class="fas fa-heartbeat"></i> Diseases</a>
+  <a href="poses.html" class="mobile-nav-link"><i class="fas fa-person-praying"></i> Yoga Poses</a>
+  <a href="bmi.html" class="mobile-nav-link"><i class="fas fa-weight-scale"></i> BMI</a>
+  <a href="meditation.html" class="mobile-nav-link"><i class="fas fa-brain"></i> Meditation</a>
+  <a href="tips.html" class="mobile-nav-link"><i class="fas fa-lightbulb"></i> Tips</a>
+  <a href="contact.html" class="mobile-nav-link"><i class="fas fa-envelope"></i> Contact</a>
+  <div class="mobile-divider"></div>
+  <a href="login.html" class="mobile-nav-link"><i class="fas fa-user"></i> Login</a>
+  <div style="padding:12px 16px;"><button class="theme-toggle" id="mobileThemeToggle" style="width:100%;border-radius:8px;height:40px;"><i class="fas fa-moon"></i> Theme</button></div>
+</div>
+
+<section class="tips-hero">
+  <div class="container">
+    <span class="section-tag" style="background:rgba(255,255,255,0.15);color:var(--accent-light)">Daily Wellness</span>
+    <h1>Health Tips & Trackers</h1>
+    <p>Small daily habits create massive long-term change. Track your water, steps, and get fresh health tips every day.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Tip of the Day -->
+    <div class="tip-of-day reveal">
+      <div class="tip-of-day-tag">✨ Tip of the Day</div>
+      <h3 id="tipOfDayTitle">Loading...</h3>
+      <p id="tipOfDayText">Today's personalized wellness tip is being prepared for you.</p>
+    </div>
+
+    <!-- Tips Grid -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+      <h2 class="section-title" style="margin:0;">Daily Health Tips</h2>
+      <button class="btn btn-outline" id="shuffleTips"><i class="fas fa-shuffle"></i> Shuffle Tips</button>
+    </div>
+    <div class="tips-grid" id="tipsGrid"></div>
+  </div>
+</section>
+
+<!-- WATER TRACKER -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="water-tracker reveal">
+      <div class="water-header">
+        <div>
+          <h2>💧 Water Intake Tracker</h2>
+          <p class="water-goal-text">Daily goal: 8 glasses (2 liters) — Click glasses to track!</p>
+        </div>
+        <div style="text-align:right;color:white;">
+          <strong style="font-size:2rem;" id="waterCount">0</strong>
+          <span style="color:rgba(255,255,255,0.7);display:block;font-size:0.8rem;">glasses today</span>
+        </div>
+      </div>
+      <div class="water-glasses">
+        <div class="water-glass" title="Glass 1">💧</div>
+        <div class="water-glass" title="Glass 2">💧</div>
+        <div class="water-glass" title="Glass 3">💧</div>
+        <div class="water-glass" title="Glass 4">💧</div>
+        <div class="water-glass" title="Glass 5">💧</div>
+        <div class="water-glass" title="Glass 6">💧</div>
+        <div class="water-glass" title="Glass 7">💧</div>
+        <div class="water-glass" title="Glass 8">💧</div>
+      </div>
+      <div class="water-progress-bar"><div class="water-progress-fill" id="waterProgressFill" style="width:0%"></div></div>
+      <div class="water-progress-text"><span id="waterProgressText">0 / 8 glasses</span><span>Daily Goal: 2L</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP COUNTER + FOOD -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="gap:32px;">
+      <!-- Step Counter -->
+      <div class="step-counter reveal">
+        <h2 style="font-size:1.3rem;margin-bottom:4px;"><i class="fas fa-shoe-prints" style="color:var(--primary);"></i> Step Counter</h2>
+        <p style="color:var(--text-muted);font-size:0.875rem;margin-bottom:0;">Daily goal: 10,000 steps</p>
+        <div class="step-circle" id="stepCircle">
+          <div class="step-count-inner">
+            <strong id="stepCount">0</strong>
+            <span>steps</span>
+          </div>
+        </div>
+        <p class="step-goal-text">Goal: 10,000 steps / day</p>
+        <div style="display:flex;gap:12px;margin-bottom:16px;">
+          <input type="number" id="manualSteps" class="form-input" placeholder="Add steps manually" style="flex:1;" min="1" max="50000">
+          <button class="btn btn-primary" id="addSteps">Add</button>
+        </div>
+        <p style="font-size:0.75rem;color:var(--text-muted);">📱 On mobile, steps are tracked automatically via device motion sensor.</p>
+      </div>
+
+      <!-- Food Suggestions -->
+      <div class="reveal">
+        <h2 style="font-size:1.3rem;margin-bottom:16px;"><i class="fas fa-utensils" style="color:var(--primary);margin-right:8px;"></i> Healthy Food Picks</h2>
+        <div class="food-grid">
+          <div class="food-card"><div class="food-emoji">🥗</div><h4>Leafy Greens</h4><p>Iron, folate, vitamins</p></div>
+          <div class="food-card"><div class="food-emoji">🫐</div><h4>Blueberries</h4><p>Antioxidants & brain health</p></div>
+          <div class="food-card"><div class="food-emoji">🥜</div><h4>Almonds</h4><p>Healthy fats & protein</p></div>
+          <div class="food-card"><div class="food-emoji">🧃</div><h4>Amla Juice</h4><p>Vitamin C powerhouse</p></div>
+          <div class="food-card"><div class="food-emoji">🍌</div><h4>Banana</h4><p>Energy & potassium</p></div>
+          <div class="food-card"><div class="food-emoji">🥦</div><h4>Broccoli</h4><p>Calcium & fiber</p></div>
+          <div class="food-card"><div class="food-emoji">🫚</div><h4>Ghee</h4><p>Healthy saturated fats</p></div>
+          <div class="food-card"><div class="food-emoji">🍵</div><h4>Green Tea</h4><p>Metabolism boost</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE REMINDER -->
+<section class="section" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="reminder-card reveal">
+      <div class="reminder-icon">⏰</div>
+      <div class="reminder-content">
+        <h3>Set a Yoga Reminder</h3>
+        <p>Get a browser notification to remind you to practice yoga. Consistency is the key to transformation!</p>
+        <button class="btn btn-glass btn-lg" id="setReminder"><i class="fas fa-bell"></i> Enable Daily Reminder</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo"><i class="fas fa-leaf"></i> Arogya Yoga</div><p>Your AI-powered health and wellness companion.</p><div class="footer-social"><a href="#" class="social-icon"><i class="fab fa-instagram"></i></a><a href="#" class="social-icon"><i class="fab fa-youtube"></i></a><a href="#" class="social-icon"><i class="fab fa-twitter"></i></a></div></div>
+      <div class="footer-col"><h4>Wellness</h4><ul><li><a href="diseases.html">Disease Yoga</a></li><li><a href="poses.html">Yoga Poses</a></li><li><a href="bmi.html">BMI Calculator</a></li><li><a href="meditation.html">Meditation</a></li></ul></div>
+      <div class="footer-col"><h4>Account</h4><ul><li><a href="login.html">Login</a></li><li><a href="dashboard.html">Dashboard</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Contact Us</a></li></ul></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>© 2025 Arogya Yoga. Made with ❤️ for better health.</p></div></div>
+</footer>
+
+<div class="chatbot-bubble" id="chatbotBubble"><i class="fas fa-robot"></i></div>
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-head"><div class="chatbot-avatar"><i class="fas fa-robot"></i></div><div class="chatbot-head-info"><h4>Arogya AI</h4><span>🟢 Health Assistant</span></div></div>
+  <div class="chatbot-messages" id="chatbotMessages"></div>
+  <div class="chatbot-input-area"><input class="chatbot-input" id="chatbotInput" placeholder="Ask health questions..."/><button class="chatbot-send" id="chatbotSend"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+
+<script src="js/global.js"></script>
+<script src="js/tips.js"></script>
+</body>
+</html>

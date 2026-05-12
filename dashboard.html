@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Arogya Yoga</title>
+<meta name="description" content="Your personal Arogya Yoga dashboard — track BMI history, yoga streak, water intake, steps, and saved poses.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon"><i class="fas fa-leaf"></i></div><div class="logo-text"><span class="logo-main">Arogya Yoga</span><span class="logo-sub">Health & Wellness</span></div></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a><a href="diseases.html" class="nav-link">Diseases</a><a href="poses.html" class="nav-link">Poses</a><a href="bmi.html" class="nav-link">BMI</a><a href="meditation.html" class="nav-link">Meditate</a><a href="tips.html" class="nav-link">Tips</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+      <button class="btn btn-outline btn-sm" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+    <button class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="index.html" class="mobile-nav-link"><i class="fas fa-home"></i> Home</a>
+  <a href="diseases.html" class="mobile-nav-link"><i class="fas fa-heartbeat"></i> Diseases</a>
+  <a href="poses.html" class="mobile-nav-link"><i class="fas fa-person-praying"></i> Yoga Poses</a>
+  <a href="bmi.html" class="mobile-nav-link"><i class="fas fa-weight-scale"></i> BMI</a>
+  <a href="tips.html" class="mobile-nav-link"><i class="fas fa-lightbulb"></i> Tips</a>
+  <div class="mobile-divider"></div>
+  <button class="mobile-nav-link" id="mobileLogout" style="background:none;border:none;cursor:pointer;font-family:inherit;font-size:inherit;text-align:left;color:inherit;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  <div style="padding:12px 16px;"><button class="theme-toggle" id="mobileThemeToggle" style="width:100%;border-radius:8px;height:40px;"><i class="fas fa-moon"></i> Theme</button></div>
+</div>
+
+<div class="dashboard-layout">
+  <!-- Sidebar -->
+  <aside class="dash-sidebar">
+    <div class="sidebar-user">
+      <div class="user-avatar">🧘</div>
+      <h3 class="dash-user-name">User</h3>
+      <p>Arogya Yoga Member</p>
+    </div>
+    <div class="sidebar-nav-item active"><i class="fas fa-tachometer-alt"></i> Overview</div>
+    <a href="bmi.html" class="sidebar-nav-item" style="text-decoration:none;"><i class="fas fa-weight-scale"></i> BMI Tracker</a>
+    <a href="poses.html" class="sidebar-nav-item" style="text-decoration:none;"><i class="fas fa-person-praying"></i> My Poses</a>
+    <a href="tips.html" class="sidebar-nav-item" style="text-decoration:none;"><i class="fas fa-tint"></i> Water & Steps</a>
+    <a href="meditation.html" class="sidebar-nav-item" style="text-decoration:none;"><i class="fas fa-brain"></i> Meditation</a>
+    <a href="diseases.html" class="sidebar-nav-item" style="text-decoration:none;"><i class="fas fa-heartbeat"></i> Diseases</a>
+    <div style="margin-top:auto;padding-top:20px;border-top:1px solid var(--border);margin-top:20px;">
+      <a href="contact.html" class="sidebar-nav-item" style="text-decoration:none;"><i class="fas fa-envelope"></i> Contact</a>
+      <div class="sidebar-nav-item" id="logoutSidebar" style="cursor:pointer;color:#ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="dash-main">
+    <div class="dash-greeting">
+      <h1 id="dashGreeting">Good Morning! 🙏</h1>
+      <p id="dashDate">Loading...</p>
+    </div>
+
+    <!-- Daily Challenge -->
+    <div class="challenge-card">
+      <h3><i class="fas fa-fire"></i> Today's Daily Challenge</h3>
+      <p id="dailyChallenge" style="color:white;font-size:1.1rem;margin:8px 0 16px;"></p>
+      <button class="btn btn-glass" id="markYogaDone"><i class="fas fa-check"></i> Mark as Done</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="dash-stats">
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:#f0fdf4;"><i class="fas fa-weight-scale" style="color:#22c55e;"></i></div>
+        <div class="stat-val" id="statBmi">--</div>
+        <div class="stat-label">Latest BMI</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:#eff6ff;"><i class="fas fa-tint" style="color:#3b82f6;"></i></div>
+        <div class="stat-val" id="statWater">0/8</div>
+        <div class="stat-label">Glasses Today</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:#fff7ed;"><i class="fas fa-shoe-prints" style="color:#f97316;"></i></div>
+        <div class="stat-val" id="statSteps">0</div>
+        <div class="stat-label">Steps Today</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:#fdf4ff;"><i class="fas fa-heart" style="color:#a855f7;"></i></div>
+        <div class="stat-val" id="statFavs">0</div>
+        <div class="stat-label">Saved Poses</div>
+      </div>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="dash-grid">
+      <!-- Streak Calendar -->
+      <div class="dash-card">
+        <h3><i class="fas fa-calendar-check"></i> Yoga Streak (Last 35 Days)</h3>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px;">
+          <div style="font-size:0.65rem;color:var(--text-muted);text-align:center;">S</div>
+          <div style="font-size:0.65rem;color:var(--text-muted);text-align:center;">M</div>
+          <div style="font-size:0.65rem;color:var(--text-muted);text-align:center;">T</div>
+          <div style="font-size:0.65rem;color:var(--text-muted);text-align:center;">W</div>
+          <div style="font-size:0.65rem;color:var(--text-muted);text-align:center;">T</div>
+          <div style="font-size:0.65rem;color:var(--text-muted);text-align:center;">F</div>
+          <div style="font-size:0.65rem;color:var(--text-muted);text-align:center;">S</div>
+        </div>
+        <div class="streak-calendar" id="streakCalendar"></div>
+        <div style="display:flex;gap:16px;margin-top:16px;font-size:0.75rem;color:var(--text-muted);">
+          <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--primary);margin-right:4px;"></span>Done</span>
+          <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--accent-light);margin-right:4px;"></span>Partial</span>
+          <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--bg-alt);margin-right:4px;"></span>Missed</span>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="dash-card">
+        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="bmi.html" class="btn btn-outline" style="justify-content:flex-start;gap:10px;"><i class="fas fa-calculator"></i> Calculate BMI</a>
+          <a href="poses.html" class="btn btn-outline" style="justify-content:flex-start;gap:10px;"><i class="fas fa-play"></i> Start Yoga Session</a>
+          <a href="meditation.html" class="btn btn-outline" style="justify-content:flex-start;gap:10px;"><i class="fas fa-brain"></i> Meditate Now</a>
+          <a href="diseases.html" class="btn btn-outline" style="justify-content:flex-start;gap:10px;"><i class="fas fa-heartbeat"></i> Browse Conditions</a>
+          <a href="tips.html" class="btn btn-outline" style="justify-content:flex-start;gap:10px;"><i class="fas fa-tint"></i> Water & Steps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saved Poses -->
+    <div class="dash-card">
+      <h3><i class="fas fa-heart"></i> Saved Yoga Poses</h3>
+      <div class="saved-poses-grid" id="savedPosesGrid"></div>
+      <a href="poses.html" class="btn btn-outline btn-sm" style="margin-top:16px;"><i class="fas fa-plus"></i> Browse More Poses</a>
+    </div>
+
+    <!-- BMI History -->
+    <div class="dash-card" style="margin-top:24px;">
+      <h3><i class="fas fa-chart-line"></i> BMI History</h3>
+      <div id="bmiHistoryList"><p style="color:var(--text-muted);font-size:0.875rem;">No BMI data yet. <a href="bmi.html" style="color:var(--primary);">Calculate your BMI</a> to start tracking.</p></div>
+    </div>
+  </main>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbot-bubble" id="chatbotBubble"><i class="fas fa-robot"></i></div>
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-head"><div class="chatbot-avatar"><i class="fas fa-robot"></i></div><div class="chatbot-head-info"><h4>Arogya AI</h4><span>🟢 Health Assistant</span></div></div>
+  <div class="chatbot-messages" id="chatbotMessages"></div>
+  <div class="chatbot-input-area"><input class="chatbot-input" id="chatbotInput" placeholder="Ask health questions..."/><button class="chatbot-send" id="chatbotSend"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+
+<script src="js/global.js"></script>
+<script src="js/auth.js"></script>
+<script>
+// Additional dashboard setup
+document.getElementById('logoutSidebar')?.addEventListener('click', () => {
+  localStorage.removeItem('arogya-user');
+  showToast('Logged out. Namaste! 🙏', 'info');
+  setTimeout(() => window.location.href = 'index.html', 1000);
+});
+document.getElementById('mobileLogout')?.addEventListener('click', () => {
+  localStorage.removeItem('arogya-user');
+  window.location.href = 'index.html';
+});
+
+// Render BMI history
+const bmiHistory = JSON.parse(localStorage.getItem('arogya-bmi-history') || '[]');
+const histEl = document.getElementById('bmiHistoryList');
+if (histEl && bmiHistory.length) {
+  histEl.innerHTML = bmiHistory.slice().reverse().map(h =>
+    `<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:0.875rem;">
+      <span style="color:var(--text-muted)">${h.date}</span>
+      <strong style="color:var(--primary)">${h.bmi}</strong>
+    </div>`
+  ).join('');
+}
+</script>
+</body>
+</html>
